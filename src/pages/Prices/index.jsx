@@ -14,35 +14,36 @@ const itemRes = [
   {
     title: ["שיאצו / שיאצו ודיקור", "Shiatsu / Shiatsu and Acupuncture"],
     description: [
-      "  טיפול שיאצו הכולל מתיחות והנעות מפרקים, עם אופציה לדיקור.\nכ-60 דקות טיפול",
-      "Shiatsu session focusing on stretches and joint mobilizations.\nAcupuncture is optional.\nApprox. 60 minutes",
+      "טיפול שיאצו הכולל מתיחות והנעות מפרקים, עם אופציה לדיקור.",
+      "Shiatsu session focusing on stretches and joint mobilizations. Acupuncture is optional.",
     ],
-    price: 280,
+    tiers: [{ minutes: 60, price: 300 }],
   },
   {
-    title: ["עיסוי", "Massage"],
+    title: ["עיסוי משולב", "Massage"],
     description: [
-      "טיפול המשלב טכניקות שונות של עיסוי שוודי, רקמות עמוקות, שיאצו ועוד.\nכ-70 דקות טיפול",
-      "A session blending Swedish, deep-tissue, shiatsu, and additional massage techniques.\nApprox. 70 minutes",
+      "טיפול המשלב טכניקות שונות של עיסוי שוודי, רקמות עמוקות, שיאצו ועוד.",
+      "A session blending Swedish, deep-tissue, shiatsu, and additional massage techniques.",
     ],
-    price: 300,
-  },
-  {
-    title: ["עיסוי משולב", "Combo Massage"],
-    description: [
-      "טיפול המשלב טכניקות שונות של עיסוי שוודי, רקמות עמוקות, שיאצו ועוד.\nכ-85 דקות טיפול",
-      "An extended session blending Swedish, deep-tissue, shiatsu, and other therapeutic modalities.\nApprox. 85 minutes",
+    note: [
+      "*בעל ניסיון רב בטיפול בכאבים אורתופדיים",
+      "*Extensive experience treating orthopedic pain",
     ],
-    price: 350,
+    tiers: [
+      { minutes: 70, price: 320 },
+      { minutes: 90, price: 400 },
+    ],
   },
- 
   {
     title: ["טיפול עד הבית", "Home Treatment"],
     description: [
-      "מטפל מגיע עד אליכם עם כל הציוד לחוויית טיפול פרטית.\nכ-75 דקות טיפול",
-      "Therapist arrives fully equipped for a private in-home experience.\nApprox. 75 minutes",
+      "אגיע אליכם עם הציוד הנדרש לחוויית טיפול מקצועית ומדויקת בשבילכם.",
+      "Enjoy a private treatment experience in the comfort of your own home, with a personalized session tailored to your needs and all equipment provided.",
     ],
-    price: 400,
+    tiers: [
+      { minutes: 75, price: 400 },
+      { minutes: 90, price: 450 },
+    ],
   },
 ];
 
@@ -152,35 +153,80 @@ export default function Prices() {
                   >
                     {localizedDescription}
                   </Typography>
+                  {item.note && (
+                    <Typography
+                      sx={{
+                        color: "#7a8a76",
+                        fontStyle: "italic",
+                        fontSize: "clamp(0.8rem, 1.5vw, 0.95rem)",
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {item.note[localeIndex]}
+                    </Typography>
+                  )}
                   <Box
                     sx={{
                       display: "flex",
-                      justifyContent: isEnglish ? "flex-start" : "flex-end",
-                      alignItems: "center",
+                      flexDirection: "column",
                       gap: 1,
+                      alignItems: isEnglish ? "flex-start" : "flex-end",
+                      mt: 1,
                       pb: 5,
                     }}
                   >
-                    <Typography
-                      sx={{
-                        fontWeight: 700,
-                        color: "#2f5232",
-                        fontSize: "clamp(1.25rem, 2.4vw, 1.6rem)",
-                      }}
-                    >
-                      {item.price}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontWeight: 600,
-                        color: "#7a8a76",
-                        fontSize: "clamp(0.85rem, 1.6vw, 1rem)",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.08em",
-                      }}
-                    >
-                      {currency}
-                    </Typography>
+                    {item.tiers.map((tier, tierIndex) => (
+                      <Box
+                        key={tierIndex}
+                        sx={{
+                          display: "flex",
+                          flexDirection: isEnglish ? "row" : "row-reverse",
+                          alignItems: "baseline",
+                          gap: 1.5,
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            color: "#7a8a76",
+                            fontWeight: 500,
+                            fontSize: "clamp(0.85rem, 1.6vw, 1rem)",
+                          }}
+                        >
+                          {isEnglish
+                            ? `Approximately ${tier.minutes} minutes`
+                            : `${tier.minutes} דק'`}
+                        </Typography>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: isEnglish ? "row" : "row-reverse",
+                            alignItems: "baseline",
+                            gap: 0.75,
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontWeight: 700,
+                              color: "#2f5232",
+                              fontSize: "clamp(1.25rem, 2.4vw, 1.6rem)",
+                            }}
+                          >
+                            {tier.price}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontWeight: 600,
+                              color: "#7a8a76",
+                              fontSize: "clamp(0.85rem, 1.6vw, 1rem)",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.08em",
+                            }}
+                          >
+                            {currency}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    ))}
                   </Box>
                 </Paper>
               </Grid>

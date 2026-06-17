@@ -113,16 +113,31 @@ function ResponsiveAppBar() {
   >
     <IconButton
       size="large"
-      aria-label="menu"
+      aria-label={language ? 'menu' : 'תפריט'}
       aria-controls="menu-appbar"
       aria-haspopup="true"
       onClick={handleOpenNavMenu}
-      sx={{ 
+      sx={{
         color: '#5A7A5A',
+        gap: 0.75,
+        px: 1.25,
+        borderRadius: '10px',
+        border: '1px solid rgba(139, 166, 139, 0.35)',
         '&:hover': { backgroundColor: 'rgba(139, 166, 139, 0.1)' }
       }}
     >
       {anchorElNav ? <CloseIcon /> : <MenuIcon />}
+      <Box
+        component="span"
+        sx={{
+          fontSize: '17px',
+          fontWeight: 700,
+          lineHeight: 1,
+          color: '#5A7A5A',
+        }}
+      >
+        {language ? 'Menu' : 'תפריט'}
+      </Box>
     </IconButton>
     <Menu
       anchorEl={anchorElNav}
