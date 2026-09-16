@@ -11,6 +11,8 @@ import Shiatsu from "./pages/Shiatsu";
 import Acupuncture from "./pages/Acupuncture";
 import CuppingTherapy from "./pages/CuppingTherapy";
 import TestimonialSwiper from "./pages/TestimonialSwiper";
+import VoucherDemo from "./pages/VoucherDemo";
+import VoucherHub from "./pages/VoucherDemo/Hub";
 // import {HEBROW, LanguageContext} from './utils/language'
 
 // const router = createBrowserRouter([
@@ -45,6 +47,9 @@ function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="https://www.lior-shahar.com" element={<Home />} />
               <Route path="/testimonial" element={<TestimonialSwiper />} />
+                <Route path="/voucher" element={<VoucherHub />} />
+                <Route path="/voucher/payment" element={<VoucherDemo key="payment" mode="payment" />} />
+                <Route path="/voucher/whatsapp" element={<VoucherDemo key="whatsapp" mode="whatsapp" />} />
               {/* <Redirect to='/' /> */}
             </Routes>
           </Layout>
