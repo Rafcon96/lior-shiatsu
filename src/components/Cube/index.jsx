@@ -96,7 +96,7 @@ const getLocalizedValue = (value, index) => {
   return value;
 };
 
-export default function Cube({ language, res }) {
+export default function Cube({ language, res, compactSpacing = false }) {
   const items =
     res?.testimonials && res.testimonials.length
       ? res.testimonials
@@ -104,7 +104,7 @@ export default function Cube({ language, res }) {
   const langIndex = language ? 1 : 0;
 
   return (
-    <Grid container sx={{ height: 200,marginBottom: 32 }}>
+    <Grid container sx={compactSpacing ? { height: "auto" } : { height: 200, marginBottom: 32 }}>
       <Swiper
         key={langIndex}
         effect={"cube"}
@@ -133,6 +133,14 @@ export default function Cube({ language, res }) {
           top: "50%",
           marginLeft: -140,
           marginTop: -180,
+          ...(compactSpacing && {
+            position: "relative",
+            left: "auto",
+            top: "auto",
+            marginLeft: "auto",
+            marginRight: "auto",
+            marginTop: 10,
+          }),
         }}
       >
         {items.map((item, index) => {

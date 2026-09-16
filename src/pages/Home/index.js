@@ -85,6 +85,7 @@ const ContentCard = styled(Box)(({ theme }) => ({
   },
   [theme.breakpoints.down('md')]: {
     padding: theme.spacing(3),
+    paddingTop: theme.spacing(0.75),
     borderRadius: '16px',
   },
 }));
@@ -257,7 +258,7 @@ function Home() {
         }}
       >
         <Box sx={{ width: '100%', maxWidth: '1200px' }}>
-        <Grid container spacing={4} alignItems="center" sx={{ minHeight: { xs: 'auto', md: 'calc(100vh - 200px)' } }}>
+        <Grid container columnSpacing={4} rowSpacing={{ xs: 0, md: 4 }} alignItems="center" sx={{ minHeight: { xs: 'auto', md: 'calc(100vh - 200px)' } }}>
           {/* Left Column - Content */}
           <Grid item xs={12} md={6} order={{ xs: 2, md: language ? 1 : 1 }}>
             <ContentCard>

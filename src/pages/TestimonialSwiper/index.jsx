@@ -193,6 +193,7 @@ export default function TestimonialSwiper() {
         justifyContent={"center"}
         sx={{
           m: 3,
+          mb: isMobileView ? 3 : 1,
           whiteSpace: "pre-line",
           wordSpacing: "0.2rem",
           lineHeight: 1.6,
@@ -236,7 +237,7 @@ export default function TestimonialSwiper() {
         }}
       >
         {isMobileView ? (
-          <Cube language={language} res={res} />
+          <Cube language={language} res={res} compactSpacing />
         ) : (
           <Swiper
           // effect={"coverflow"}
@@ -260,6 +261,7 @@ export default function TestimonialSwiper() {
           }}
           modules={[Pagination, Autoplay]}
           className="mySwiper"
+          style={{ paddingTop: 50 / 3 }}
         >
             {res.testimonials.map((item, index) => {
               const currentLanguageIndex = language ? 1 : 0;
