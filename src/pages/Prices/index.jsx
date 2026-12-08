@@ -41,8 +41,8 @@ const itemRes = [
       "Enjoy a private treatment experience in the comfort of your own home, with a personalized session tailored to your needs and all equipment provided.",
     ],
     tiers: [
-      { minutes: 75, price: 400 },
-      { minutes: 90, price: 450 },
+      { minutes: 75, price: 450 },
+      { minutes: 90, price: 500 },
     ],
   },
 ];
